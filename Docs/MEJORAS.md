@@ -4,17 +4,17 @@ Lista de mejoras del proyecto. Cada mejora tiene un ID (M-001, M-002, etc.) para
 
 ## Estado
 
-- Pendiente: M-001
+- Hecho: M-001
 
 ---
 
 ## M-001 — Crear el archivo `.env` con la clave de Spoonacular
 
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Prioridad:** Alta (sin esto la búsqueda de recetas no funciona)
 
 ### Qué
-Crear el archivo `.env` dentro de `70-MamasKitchen/` para guardar la clave de la API de Spoonacular.
+Crear el archivo `.env` dentro de `70-MamasKitchen/src/` para guardar la clave de la API de Spoonacular.
 
 ### Por qué
 El código ya lee la clave desde una variable de entorno en `70-MamasKitchen/src/js/recipeService.js` (línea 3):
@@ -24,7 +24,7 @@ El código ya lee la clave desde una variable de entorno en `70-MamasKitchen/src
 Si el archivo `.env` no existe, la app no tiene clave y muestra el error "Recipe search is not configured". Vite (la herramienta que corre el proyecto) solo entrega al código las variables que empiezan con `VITE_`.
 
 ### Cómo (pasos)
-1. Crear el archivo `70-MamasKitchen/.env` (junto a `package.json`).
+1. Crear el archivo `70-MamasKitchen/src/.env` (dentro de la carpeta `src/`, porque en `vite.config.js` el `root` está configurado como `src/` y Vite busca el `.env` ahí).
 2. Escribir dentro esta línea (reemplaza el valor por tu clave real):
    ```env
    VITE_SPOONACULAR_API_KEY=TU_CLAVE_AQUI
