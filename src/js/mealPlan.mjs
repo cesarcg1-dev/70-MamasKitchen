@@ -1,4 +1,4 @@
-import { storage, toast, showRecipeDetailsModal } from "./utils.js";
+import { storage, toast, showRecipeDetailsModal, getWeekKey } from "./utils.js";
 
 /**
  * MealPlan class - Manages and displays the weekly meal planner
@@ -266,6 +266,44 @@ export default class MealPlan {
     });
   }
 
+  getAvailableWeeks() {
+    const plans = storage.getWeekPlans();
+    const weeks = Object.keys(plans);
+    const current = getWeekKey();
+    if (!weeks.includes(current)) weeks.push(current);
+    if (!weeks.includes(this.weekKey)) weeks.push(this.weekKey);
+    return weeks.sort().reverse();
+  }
+
+  createWeekSidebar() {
+    const aside = this.createElement("aside", "week-sidebar");
+    const title = this.createElement("h3", "week-sidebar-title", "Semanas");
+    aside.appendChild(title);
+
+    const weeks = this.getAvailableWeeks();
+    let currentYear = "";
+
+    weeks.forEach((weekKey) => {
+      const [year] = weekKey.split("-W");
+      if (year !== currentYear) {
+        currentYear = year;
+        const yearLabel = this.createElement("div", "week-year", year);
+        aside.appendChild(yearLabel);
+      }
+
+      const btn = this.createElement(
+        "button",
+        "week-item" + (weekKey === this.weekKey ? " active" : ""),
+        `Semana ${weekKey.split("-W")[1]}`
+      );
+      btn.type = "button";
+      btn.addEventListener("click", () => this.loadWeek(weekKey));
+      aside.appendChild(btn);
+    });
+
+    return aside;
+  }
+
   loadWeek(weekKey = this.weekKey) {
     this.weekKey = weekKey;
     storage.setCurrentWeekKey(weekKey);
@@ -275,8 +313,12 @@ export default class MealPlan {
 
   render() {
     this.container.innerHTML = "";
-    const mealPlanEl = this.createMealPlan();
-    this.container.appendChild(mealPlanEl);
+    const layout = this.createElement("div", "meal-plan-layout");
+    layout.appendChild(this.createWeekSidebar());
+    const content = this.createElement("div", "meal-plan-content");
+    content.appendChild(this.createMealPlan());
+    layout.appendChild(content);
+    this.container.appendChild(layout);
   }
 
   init() {

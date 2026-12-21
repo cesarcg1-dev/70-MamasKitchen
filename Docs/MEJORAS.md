@@ -12,7 +12,7 @@ Lista de mejoras del proyecto. Cada mejora tiene un ID (M-001, M-002, etc.) para
 | M-003.1 | Definir la llave de la semana y la forma de guardado | Hecho |
 | M-003.2 | Actualizar el guardado en `src/js/utils.js` (por semana + migración) | Hecho |
 | M-003.3 | Ajustar `src/js/mealPlan.mjs` para trabajar con la semana seleccionada | Hecho |
-| M-003.4 | Agregar la barra lateral izquierda (año/semana) en la página principal | Pendiente |
+| M-003.4 | Agregar la barra lateral izquierda (año/semana) en la página principal | Hecho |
 | M-003.5 | Conectar acciones (cambiar semana y guardar en la semana seleccionada) | Pendiente |
 | M-003.6 | Prueba completa del flujo por semanas | Pendiente |
 
@@ -116,8 +116,9 @@ Hoy el plan semanal se guarda como uno solo en `localStorage` (`mealPlannerMealP
 - **Prueba:** el plan semanal se muestra normal y los cambios se guardan en la semana actual.
 
 #### M-003.4 — Agregar la barra lateral izquierda (año/semana) en la página principal
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Qué:** mostrar una barra lateral izquierda con año y semana para elegir qué semana ver.
+- **Cambio realizado:** en `mealPlan.mjs` se agregó una barra lateral con años y semanas guardadas (y la semana actual). En `styles.css` se agregó el layout de 2 columnas (barra lateral + plan) y versión móvil en 1 columna.
 - **Prueba:** se ve la barra lateral, se distingue la semana seleccionada y en móvil no rompe el diseño (Ctrl+F5).
 
 #### M-003.5 — Conectar acciones (cambiar semana y guardar en la semana seleccionada)

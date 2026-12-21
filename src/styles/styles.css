@@ -1275,3 +1275,58 @@ html {
   text-decoration: line-through;
   color: var(--gray-400);
 }
+
+/* Meal plan week sidebar (M-003.4) */
+.meal-plan-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.week-sidebar {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.week-sidebar-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+}
+
+.week-year {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6b7280;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.week-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.week-item:hover {
+  background: #f3f4f6;
+}
+
+.week-item.active {
+  background: #ecfdf5;
+  border-color: #34d399;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .meal-plan-layout {
+    grid-template-columns: 1fr;
+  }
+}
