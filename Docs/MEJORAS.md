@@ -2,12 +2,23 @@
 
 Lista de mejoras del proyecto. Cada mejora tiene un ID (M-001, M-002, etc.) para seguirla paso a paso.
 
-## Estado
+## Resumen
 
-- Hecho: M-001
-- Pendiente: M-002
+| ID | Nombre | Estado |
+|---|---|---|
+| M-001 | Crear el archivo `.env` con la clave de Spoonacular | Hecho |
+| M-002 | Generar un mapa de la app | Hecho |
+| M-003 | Guardar el menú de cada semana | Pendiente |
+| M-003.1 | Definir la llave de la semana y la forma de guardado | Hecho |
+| M-003.2 | Actualizar el guardado en `src/js/utils.js` (por semana + migración) | Hecho |
+| M-003.3 | Ajustar `src/js/mealPlan.mjs` para trabajar con la semana seleccionada | Hecho |
+| M-003.4 | Agregar la barra lateral izquierda (año/semana) en la página principal | Pendiente |
+| M-003.5 | Conectar acciones (cambiar semana y guardar en la semana seleccionada) | Pendiente |
+| M-003.6 | Prueba completa del flujo por semanas | Pendiente |
 
 ---
+
+## Detalle de mejoras
 
 ## M-001 — Crear el archivo `.env` con la clave de Spoonacular
 
@@ -46,7 +57,7 @@ Si el archivo `.env` no existe, la app no tiene clave y muestra el error "Recipe
 
 ## M-002 — Generar un mapa de la app
 
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Prioridad:** Media (ayuda a entender el proyecto antes de seguir cambiándolo)
 
 ### Qué
@@ -66,3 +77,55 @@ El proyecto tiene varias páginas y varios archivos JavaScript. Un mapa claro pe
 1. Abrir `Docs/MAPA-APP.md`.
 2. Confirmar que se entiende de un vistazo: páginas, scripts, módulos y APIs.
 3. Verificar que los nombres de archivos y rutas coinciden con los reales del proyecto.
+
+---
+
+## M-003 — Guardar el menú de cada semana
+
+- **Estado:** Pendiente
+- **Prioridad:** Media (define cómo se guardará y consultará el historial)
+
+### Qué
+Poder guardar el menú (plan de comidas) de cada semana, para no perderlo y poder consultar semanas anteriores.
+
+### Por qué
+Hoy el plan semanal se guarda como uno solo en `localStorage` (`mealPlannerMealPlan`). Si se cambia la semana, se pierde o se mezcla el menú anterior.
+
+### Idea inicial (aún no definida)
+- Mostrar una barra lateral izquierda con el **año** y la **semana**, para elegir qué semana ver en la pantalla principal.
+- Todavía falta decidir el diseño y la forma exacta de guardado (esto se definirá antes de implementarlo).
+
+### Subpasos (detalle)
+
+#### M-003.1 — Definir la llave de la semana y la forma de guardado
+- **Estado:** Hecho
+- **Qué:** decidir cómo se identifica cada semana y cómo se guardan los datos.
+- **Decisión:** usar llave `AÑO-Wnn` (ej. `2026-W51`), guardar en `localStorage` como `mealPlannerWeekPlans` (un objeto por semana) y guardar la semana seleccionada en `mealPlannerCurrentWeek`. Migrar una vez el dato viejo `mealPlannerMealPlan` a la semana actual.
+- **Prueba:** decisión confirmada por César (sin cambio de código).
+
+#### M-003.2 — Actualizar el guardado en `src/js/utils.js` (por semana + migración)
+- **Estado:** Hecho
+- **Qué:** agregar funciones para leer/guardar el plan por semana y migrar el dato viejo.
+- **Cambio realizado:** en `src/js/utils.js` se agregó `getWeekKey()` y funciones en `storage` para semana actual y planes por semana (`getCurrentWeekKey`, `setCurrentWeekKey`, `getWeekPlans`, `setWeekPlans`, `getMealPlanForWeek`, `setMealPlanForWeek`). `getMealPlan()`/`setMealPlan()` siguen existiendo pero ahora leen/guardan la semana seleccionada. Si existe el dato viejo `mealPlannerMealPlan`, se migra una vez a `mealPlannerWeekPlans`.
+- **Prueba:** verificar en consola del navegador que se lee/escribe la estructura nueva sin perder datos.
+
+#### M-003.3 — Ajustar `src/js/mealPlan.mjs` para trabajar con la semana seleccionada
+- **Estado:** Hecho
+- **Qué:** hacer que el plan mostrado/edito corresponda a la semana seleccionada.
+- **Cambio realizado:** en `src/js/mealPlan.mjs` la clase guarda `weekKey` (semana actual), muestra la semana en el encabezado y tiene `loadWeek(weekKey)` para cambiar de semana y recargar el plan.
+- **Prueba:** el plan semanal se muestra normal y los cambios se guardan en la semana actual.
+
+#### M-003.4 — Agregar la barra lateral izquierda (año/semana) en la página principal
+- **Estado:** Pendiente
+- **Qué:** mostrar una barra lateral izquierda con año y semana para elegir qué semana ver.
+- **Prueba:** se ve la barra lateral, se distingue la semana seleccionada y en móvil no rompe el diseño (Ctrl+F5).
+
+#### M-003.5 — Conectar acciones (cambiar semana y guardar en la semana seleccionada)
+- **Estado:** Pendiente
+- **Qué:** al hacer clic en una semana cargar su menú; al agregar receta desde Search, guardarla en la semana seleccionada.
+- **Prueba:** cambiar de semana muestra su propio menú; agregar receta la deja en la semana correcta.
+
+#### M-003.6 — Prueba completa del flujo por semanas
+- **Estado:** Pendiente
+- **Qué:** validar el flujo completo de punta a punta.
+- **Prueba:** crear menú en semana A, pasar a semana B, volver a A, recargar con **Ctrl+F5** y confirmar que todo se conserva.
