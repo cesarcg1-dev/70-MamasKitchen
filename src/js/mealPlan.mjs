@@ -280,6 +280,33 @@ export default class MealPlan {
     const title = this.createElement("h3", "week-sidebar-title", "Semanas");
     aside.appendChild(title);
 
+    // Add new week controls (M-004)
+    const addWrap = this.createElement("div", "week-add");
+    const weekInput = document.createElement("input");
+    weekInput.type = "week";
+    weekInput.className = "week-input";
+    weekInput.value = this.weekKey;
+    weekInput.setAttribute("aria-label", "Seleccionar semana");
+
+    const addBtn = this.createElement("button", "btn btn-primary week-add-btn", "Agregar semana");
+    addBtn.type = "button";
+    addBtn.addEventListener("click", () => {
+      const weekKey = weekInput.value;
+      if (!weekKey) {
+        toast.error("Selecciona una semana.");
+        return;
+      }
+      const plans = storage.getWeekPlans();
+      if (!plans[weekKey]) {
+        storage.setMealPlanForWeek(weekKey, {});
+      }
+      this.loadWeek(weekKey);
+    });
+
+    addWrap.appendChild(weekInput);
+    addWrap.appendChild(addBtn);
+    aside.appendChild(addWrap);
+
     const weeks = this.getAvailableWeeks();
     let currentYear = "";
 

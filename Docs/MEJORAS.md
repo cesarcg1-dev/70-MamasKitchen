@@ -15,6 +15,7 @@ Lista de mejoras del proyecto. Cada mejora tiene un ID (M-001, M-002, etc.) para
 | M-003.4 | Agregar la barra lateral izquierda (año/semana) en la página principal | Hecho |
 | M-003.5 | Conectar acciones (cambiar semana y guardar en la semana seleccionada) | Hecho |
 | M-003.6 | Prueba completa del flujo por semanas | Hecho |
+| M-004 | Agregar botón para crear una semana nueva | Hecho |
 
 ---
 
@@ -131,3 +132,34 @@ Hoy el plan semanal se guarda como uno solo en `localStorage` (`mealPlannerMealP
 - **Estado:** Hecho
 - **Qué:** validar el flujo completo de punta a punta.
 - **Prueba:** crear menú en semana A, pasar a semana B, volver a A, recargar con **Ctrl+F5** y confirmar que todo se conserva. (Confirmada por César.)
+
+---
+
+## M-004 — Agregar botón para crear una semana nueva
+
+- **Estado:** Hecho
+- **Prioridad:** Media
+
+### Qué
+Agregar un botón para crear/agregar una semana nueva en la barra lateral.
+
+### Por qué
+Ahora la barra solo muestra semanas que ya existen en el guardado (y la semana actual). No hay una forma clara de crear una semana futura o pasada desde la interfaz.
+
+### Cómo (pasos tentativos)
+1. Definir cómo el usuario elige la semana nueva (por ejemplo, botón “+ Nueva semana” y un selector/entrada).
+2. Agregar el botón en la barra lateral (`mealPlan.mjs`).
+3. Guardar/seleccionar la semana nueva en `storage`.
+4. Probar que la semana nueva aparece y se puede usar.
+
+### Cambio realizado
+- En `mealPlan.mjs` se agregó un selector de semana (`input type="week"`) y el botón “Agregar semana” en la barra lateral.
+- Al agregar, se crea la semana vacía en el guardado (si no existe) y se selecciona.
+- En `styles.css` se agregaron estilos simples para esos controles.
+
+### Prueba
+1. Abrir la página principal.
+2. Elegir una semana en el selector y hacer clic en “Agregar semana”.
+3. Confirmar que aparece la nueva semana en la barra lateral y queda seleccionada.
+4. Agregar una receta en esa semana y confirmar que se guarda.
+5. Hacer **Ctrl+F5** y confirmar que sigue ahí.
