@@ -8,13 +8,13 @@ Lista de mejoras del proyecto. Cada mejora tiene un ID (M-001, M-002, etc.) para
 |---|---|---|
 | M-001 | Crear el archivo `.env` con la clave de Spoonacular | Hecho |
 | M-002 | Generar un mapa de la app | Hecho |
-| M-003 | Guardar el menú de cada semana | Pendiente |
+| M-003 | Guardar el menú de cada semana | Hecho |
 | M-003.1 | Definir la llave de la semana y la forma de guardado | Hecho |
 | M-003.2 | Actualizar el guardado en `src/js/utils.js` (por semana + migración) | Hecho |
 | M-003.3 | Ajustar `src/js/mealPlan.mjs` para trabajar con la semana seleccionada | Hecho |
 | M-003.4 | Agregar la barra lateral izquierda (año/semana) en la página principal | Hecho |
 | M-003.5 | Conectar acciones (cambiar semana y guardar en la semana seleccionada) | Hecho |
-| M-003.6 | Prueba completa del flujo por semanas | Pendiente |
+| M-003.6 | Prueba completa del flujo por semanas | Hecho |
 
 ---
 
@@ -82,7 +82,7 @@ El proyecto tiene varias páginas y varios archivos JavaScript. Un mapa claro pe
 
 ## M-003 — Guardar el menú de cada semana
 
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Prioridad:** Media (define cómo se guardará y consultará el historial)
 
 ### Qué
@@ -128,6 +128,6 @@ Hoy el plan semanal se guarda como uno solo en `localStorage` (`mealPlannerMealP
 - **Prueba:** cambiar de semana muestra su propio menú; agregar receta la deja en la semana correcta.
 
 #### M-003.6 — Prueba completa del flujo por semanas
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Qué:** validar el flujo completo de punta a punta.
-- **Prueba:** crear menú en semana A, pasar a semana B, volver a A, recargar con **Ctrl+F5** y confirmar que todo se conserva.
+- **Prueba:** crear menú en semana A, pasar a semana B, volver a A, recargar con **Ctrl+F5** y confirmar que todo se conserva. (Confirmada por César.)
