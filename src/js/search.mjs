@@ -111,16 +111,10 @@ export class SearchView {
           toast.error("Please select both day and meal type.");
           return;
         }
-        let mealPlan = {};
-        try {
-          mealPlan =
-            JSON.parse(localStorage.getItem("mealPlannerMealPlan")) || {};
-        } catch {
-          mealPlan = {};
-        }
+        const mealPlan = storage.getMealPlan() || {};
         if (!mealPlan[day]) mealPlan[day] = {};
         mealPlan[day][mealType] = recipe;
-        localStorage.setItem("mealPlannerMealPlan", JSON.stringify(mealPlan));
+        storage.setMealPlan(mealPlan);
         document.getElementById("global-modal").remove();
         if (window.toast && typeof window.toast.success === "function") {
           window.toast.success(`Added ${recipe.title} to ${day} ${mealType}`);

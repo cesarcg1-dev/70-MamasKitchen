@@ -13,7 +13,7 @@ Lista de mejoras del proyecto. Cada mejora tiene un ID (M-001, M-002, etc.) para
 | M-003.2 | Actualizar el guardado en `src/js/utils.js` (por semana + migración) | Hecho |
 | M-003.3 | Ajustar `src/js/mealPlan.mjs` para trabajar con la semana seleccionada | Hecho |
 | M-003.4 | Agregar la barra lateral izquierda (año/semana) en la página principal | Hecho |
-| M-003.5 | Conectar acciones (cambiar semana y guardar en la semana seleccionada) | Pendiente |
+| M-003.5 | Conectar acciones (cambiar semana y guardar en la semana seleccionada) | Hecho |
 | M-003.6 | Prueba completa del flujo por semanas | Pendiente |
 
 ---
@@ -122,8 +122,9 @@ Hoy el plan semanal se guarda como uno solo en `localStorage` (`mealPlannerMealP
 - **Prueba:** se ve la barra lateral, se distingue la semana seleccionada y en móvil no rompe el diseño (Ctrl+F5).
 
 #### M-003.5 — Conectar acciones (cambiar semana y guardar en la semana seleccionada)
-- **Estado:** Pendiente
+- **Estado:** Hecho
 - **Qué:** al hacer clic en una semana cargar su menú; al agregar receta desde Search, guardarla en la semana seleccionada.
+- **Cambio realizado:** en `search.mjs` y `favorites.mjs` se reemplazó el guardado directo en `localStorage("mealPlannerMealPlan")` por `storage.getMealPlan()` / `storage.setMealPlan()`, para que usen la semana seleccionada.
 - **Prueba:** cambiar de semana muestra su propio menú; agregar receta la deja en la semana correcta.
 
 #### M-003.6 — Prueba completa del flujo por semanas
