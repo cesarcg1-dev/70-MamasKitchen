@@ -152,6 +152,16 @@ export async function loadHeaderFooter() {
   }
 }
 
+// Week helpers (M-003)
+export function getWeekKey(date = new Date()) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+}
+
 // LocalStorage utilities
 export const storage = {
   getFavorites: () => {
@@ -171,21 +181,73 @@ export const storage = {
     }
   },
 
-  getMealPlan: () => {
+  // --- Meal plans by week (M-003) ---
+  getCurrentWeekKey: () => {
     try {
-      const saved = localStorage.getItem("mealPlannerMealPlan");
-      return saved ? JSON.parse(saved) : {};
+      return localStorage.getItem("mealPlannerCurrentWeek") || getWeekKey();
+    } catch {
+      return getWeekKey();
+    }
+  },
+
+  setCurrentWeekKey: (weekKey) => {
+    try {
+      localStorage.setItem("mealPlannerCurrentWeek", weekKey);
+    } catch (_error) {
+      // ignore storage write errors
+    }
+  },
+
+  getWeekPlans: () => {
+    try {
+      const saved = localStorage.getItem("mealPlannerWeekPlans");
+      if (saved) return JSON.parse(saved);
+
+      // Migration: move old single plan to the current week (one time)
+      const old = localStorage.getItem("mealPlannerMealPlan");
+      if (old) {
+        const oldPlan = JSON.parse(old);
+        const weekKey = localStorage.getItem("mealPlannerCurrentWeek") || getWeekKey();
+        const migrated = { [weekKey]: oldPlan || {} };
+        localStorage.setItem("mealPlannerWeekPlans", JSON.stringify(migrated));
+        localStorage.setItem("mealPlannerCurrentWeek", weekKey);
+        return migrated;
+      }
+
+      return {};
     } catch {
       return {};
     }
   },
 
-  setMealPlan: (mealPlan) => {
+  setWeekPlans: (weekPlans) => {
     try {
-      localStorage.setItem("mealPlannerMealPlan", JSON.stringify(mealPlan));
+      localStorage.setItem("mealPlannerWeekPlans", JSON.stringify(weekPlans));
     } catch (_error) {
       // ignore storage write errors
     }
+  },
+
+  getMealPlanForWeek: (weekKey) => {
+    const plans = storage.getWeekPlans();
+    return plans[weekKey] || {};
+  },
+
+  setMealPlanForWeek: (weekKey, mealPlan) => {
+    const plans = storage.getWeekPlans();
+    plans[weekKey] = mealPlan;
+    storage.setWeekPlans(plans);
+  },
+
+  // Compatible API (used by existing code): reads/writes the selected week
+  getMealPlan: () => {
+    const weekKey = storage.getCurrentWeekKey();
+    return storage.getMealPlanForWeek(weekKey);
+  },
+
+  setMealPlan: (mealPlan) => {
+    const weekKey = storage.getCurrentWeekKey();
+    storage.setMealPlanForWeek(weekKey, mealPlan);
   },
 };
 
