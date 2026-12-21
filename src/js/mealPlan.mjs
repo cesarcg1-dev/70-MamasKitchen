@@ -17,6 +17,7 @@ import { storage, toast, showRecipeDetailsModal } from "./utils.js";
  */
 export default class MealPlan {
   constructor(containerId = "app") {
+    this.weekKey = storage.getCurrentWeekKey();
     this.data = {
       mealPlan: storage.getMealPlan() || {},
       favorites: storage.getFavorites() || [],
@@ -64,7 +65,9 @@ export default class MealPlan {
     // Create header
     const header = this.createElement("div", "meal-plan-header");
     const title = this.createElement("h2", "title", "Weekly Meal Plan");
+    const weekLabel = this.createElement("p", "muted", `Week: ${this.weekKey}`);
     header.appendChild(title);
+    header.appendChild(weekLabel);
     container.appendChild(header);
 
     // Check if mobile view
@@ -261,6 +264,13 @@ export default class MealPlan {
         recipe.analyzedInstructions?.[0]?.steps?.map((s) => s.step).join(" ") ||
         "",
     });
+  }
+
+  loadWeek(weekKey = this.weekKey) {
+    this.weekKey = weekKey;
+    storage.setCurrentWeekKey(weekKey);
+    this.data.mealPlan = storage.getMealPlanForWeek(weekKey) || {};
+    this.render();
   }
 
   render() {
